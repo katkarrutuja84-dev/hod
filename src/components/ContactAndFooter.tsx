@@ -381,14 +381,27 @@ export const ContactAndFooter: React.FC<ContactAndFooterProps> = ({
               href={DYPCOEI_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 text-xs text-white/55 hover:text-[#ECD9B0] underline underline-offset-4 transition-colors"
+              className="mt-2 text-xs text-white/60 hover:text-[#ECD9B0] underline underline-offset-4 transition-colors"
             >
-              dypcoeiincubationcentre.com/index.html
+              https://dypcoeiincubationcentre.com/index.html
             </a>
 
-            <p className="mt-10 text-[11px] text-white/45">
-              © {new Date().getFullYear()} Pratiksha Kolhe · Department of Computer Engineering
-            </p>
+            <div className="mt-10 pt-6 w-full border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-white/55">
+              <p>
+                © {new Date().getFullYear()} Pratiksha Kolhe · Department of Computer Engineering
+              </p>
+              <p>
+                Designed and Developed by{' '}
+                <a
+                  href={DYPCOEI_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#ECD9B0] hover:text-white underline underline-offset-4 transition-colors font-medium"
+                >
+                  DYPCOEI Incubation Centre
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </footer>
