@@ -47,7 +47,7 @@ export const Navbar: React.FC = () => {
             href="#home"
             className="font-serif text-xl sm:text-2xl font-semibold tracking-tight whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A45E] rounded-sm"
           >
-            Pratiksha Kolhe
+            Alex Smith
           </a>
 
           {/* Zone 2: Clean single-line navigation links */}

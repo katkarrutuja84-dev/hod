@@ -1,41 +1,14 @@
-import React, { useRef, useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Camera, Check } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { EDITORIAL_IMAGES } from '../data/defaultPortfolio';
-import { processUploadedImage } from '../utils/imageHelpers';
 import { ResilientImage } from './ResilientImage';
 
 interface HeroSectionProps {
-  portraitUrl: string | null;
   institution: string;
-  onUpdatePortrait: (dataUrl: string) => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = ({
-  portraitUrl,
-  institution,
-  onUpdatePortrait,
-}) => {
-  const fileInputRef = useRef<HTMLInputElement>(null);
-  const [uploadState, setUploadState] = useState<'idle' | 'saved' | 'error'>('idle');
-  const [uploadError, setUploadError] = useState('');
-
-  const handlePortraitSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    setUploadError('');
-    try {
-      const dataUrl = await processUploadedImage(file, 1000, 0.86);
-      onUpdatePortrait(dataUrl);
-      setUploadState('saved');
-      window.setTimeout(() => setUploadState('idle'), 2400);
-    } catch (err) {
-      setUploadState('error');
-      setUploadError(err instanceof Error ? err.message : 'Unable to upload portrait.');
-    } finally {
-      e.target.value = '';
-    }
-  };
+export const HeroSection: React.FC<HeroSectionProps> = ({ institution }) => {
 
   return (
     <section
@@ -76,11 +49,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </g>
       </svg>
 
-      {/* Main split composition */}
+      {/* Main hero composition */}
       <div className="relative z-10 mx-auto w-full max-w-[1280px] flex-1 px-6 lg:px-10 pt-32 pb-16 lg:pt-36 lg:pb-20 flex items-center">
-        <div className="grid w-full grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          {/* Left column */}
-          <div className="lg:col-span-7 flex flex-col items-start">
+        <div className="w-full max-w-3xl">
+          <div className="flex flex-col items-start">
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -98,7 +70,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               className="font-serif font-medium text-white tracking-[-0.015em] leading-[1.06]"
               style={{ fontSize: 'clamp(2.75rem, 5.2vw, 4.75rem)' }}
             >
-              Pratiksha Kolhe
+              Alex Smith
             </motion.h1>
 
             <motion.p
@@ -158,107 +130,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </a>
             </motion.div>
           </div>
-
-          {/* Right column: Cinematic Portrait Frame */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.75, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex flex-col items-center lg:items-end"
-          >
-            <div className="relative w-full max-w-[390px]">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-3 translate-x-2 translate-y-2 rounded-sm border border-[#C8A45E]/35 pointer-events-none"
-              />
-
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-[#C8A45E]/45 bg-gradient-to-b from-[#132242] via-[#0B152B] to-[#070E1D] shadow-2xl">
-                {portraitUrl ? (
-                  <>
-                    <img
-                      src={portraitUrl}
-                      alt="Official portrait of Pratiksha Kolhe, Head of Department of Computer Engineering"
-                      className="h-full w-full object-cover object-top"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070E1D]/88 via-[#070E1D]/35 to-transparent" />
-                  </>
-                ) : (
-                  <div className="relative flex h-full w-full flex-col items-center justify-center p-10 text-center">
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-5 rounded-sm border border-[#C8A45E]/22 pointer-events-none"
-                    />
-                    <svg
-                      aria-hidden="true"
-                      className="absolute h-56 w-56 opacity-22"
-                      viewBox="0 0 220 220"
-                      fill="none"
-                    >
-                      <circle cx="110" cy="110" r="96" stroke="#ECD9B0" strokeWidth="0.7" />
-                      <circle cx="110" cy="110" r="76" stroke="#C3B6DF" strokeWidth="0.6" strokeDasharray="3 6" />
-                      <path d="M110 4 V216 M4 110 H216" stroke="#ECD9B0" strokeWidth="0.4" strokeOpacity="0.4" />
-                    </svg>
-
-                    <div className="relative z-10 flex flex-col items-center">
-                      <span className="font-serif text-7xl font-medium tracking-[0.06em] text-[#ECD9B0]">
-                        PK
-                      </span>
-                      <div className="my-5 h-px w-12 bg-[#C8A45E]/65" />
-                      <p className="font-serif text-lg tracking-wide text-white/95">
-                        Official Portrait Frame
-                      </p>
-                      <p className="mt-2 max-w-[26ch] text-xs leading-relaxed text-[#E1DAF0]/75">
-                        Reserved exclusively for the authentic photograph of HOD Pratiksha Kolhe.
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-5 py-4 text-left">
-                  <div>
-                    <p className="font-serif text-base font-medium text-white">
-                      Pratiksha Kolhe
-                    </p>
-                    <p className="text-[11px] tracking-wide text-[#ECD9B0]/90">
-                      Educator · Mentor · Leader
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-[#C8A45E]/55 bg-[#0B152B]/85 backdrop-blur-sm px-3 text-[11px] font-medium text-[#ECD9B0] hover:bg-[#C8A45E] hover:text-[#0B152B] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    {uploadState === 'saved' ? (
-                      <>
-                        <Check className="h-3.5 w-3.5" />
-                        Saved
-                      </>
-                    ) : (
-                      <>
-                        <Camera className="h-3.5 w-3.5" />
-                        {portraitUrl ? 'Replace Photo' : 'Add Portrait'}
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  onChange={handlePortraitSelect}
-                  className="hidden"
-                  aria-label="Upload official portrait photograph"
-                />
-              </div>
-
-              {uploadError && (
-                <p className="mt-2.5 text-xs text-rose-300" role="alert">
-                  {uploadError}
-                </p>
-              )}
-            </div>
-          </motion.div>
         </div>
       </div>
 

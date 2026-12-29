@@ -130,13 +130,7 @@ export default function App() {
         <Navbar />
 
         <main>
-          <HeroSection
-            portraitUrl={profile.portraitUrl}
-            institution={profile.contact.institution}
-            onUpdatePortrait={(portraitUrl) =>
-              setProfile((prev) => ({ ...prev, portraitUrl }))
-            }
-          />
+          <HeroSection institution={profile.contact.institution} />
 
           <LeadershipSections
             aboutBiography={profile.aboutBiography}
