@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React from 'react';
 import { ArrowUp, Moon, SlidersHorizontal, Sun } from 'lucide-react';
 
 interface UtilityDockProps {
@@ -13,15 +12,6 @@ export const UtilityDock: React.FC<UtilityDockProps> = ({
   onToggleTheme,
   onOpenEditor,
 }) => {
-  const [showTop, setShowTop] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 500);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   return (
     <div className="fixed bottom-5 right-5 z-30 flex items-center gap-2 rounded-sm border border-[#C8A45E]/40 bg-[#0B152B]/92 p-1.5 text-[#ECD9B0] shadow-xl backdrop-blur-md">
       <button
@@ -44,23 +34,15 @@ export const UtilityDock: React.FC<UtilityDockProps> = ({
         <SlidersHorizontal className="h-4 w-4" />
       </button>
 
-      <AnimatePresence>
-        {showTop && (
-          <motion.button
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.85 }}
-            transition={{ duration: 0.18 }}
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            aria-label="Scroll back to top"
-            title="Back to top"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-sm bg-[#C8A45E] text-[#0B152B] hover:bg-[#DFC084] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-          >
-            <ArrowUp className="h-4 w-4" />
-          </motion.button>
-        )}
-      </AnimatePresence>
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        aria-label="Scroll back to top"
+        title="Back to top"
+        className="inline-flex h-9 w-9 items-center justify-center rounded-sm bg-[#C8A45E] text-[#0B152B] hover:bg-[#DFC084] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+      >
+        <ArrowUp className="h-4 w-4" />
+      </button>
     </div>
   );
 };

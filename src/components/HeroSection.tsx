@@ -4,6 +4,9 @@ import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { EDITORIAL_IMAGES } from '../data/defaultPortfolio';
 import { ResilientImage } from './ResilientImage';
 
+const PROFESSOR_PORTRAIT =
+  '/src/assets/images/professor_hero_portrait_1798642144249.jpg';
+
 interface HeroSectionProps {
   institution: string;
 }
@@ -49,10 +52,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ institution }) => {
         </g>
       </svg>
 
-      {/* Main hero composition */}
+      {/* Main hero split composition */}
       <div className="relative z-10 mx-auto w-full max-w-[1280px] flex-1 px-6 lg:px-10 pt-32 pb-16 lg:pt-36 lg:pb-20 flex items-center">
-        <div className="w-full max-w-3xl">
-          <div className="flex flex-col items-start">
+        <div className="grid w-full grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <div className="lg:col-span-7 flex flex-col items-start">
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -130,6 +133,38 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ institution }) => {
               </a>
             </motion.div>
           </div>
+
+          {/* Right column: Professor portrait frame */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.75, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 flex flex-col items-center lg:items-end"
+          >
+            <div className="relative w-full max-w-[390px]">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-3 translate-x-2 translate-y-2 rounded-sm border border-[#C8A45E]/35 pointer-events-none"
+              />
+
+              <figure className="relative aspect-[3/4] w-full overflow-hidden rounded-sm border border-[#C8A45E]/45 bg-[#0B152B] shadow-2xl">
+                <ResilientImage
+                  src={PROFESSOR_PORTRAIT}
+                  alt="Professor Alex Smith, Head of Department of Computer Engineering"
+                  className="h-full w-full object-cover object-top"
+                />
+                <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#070E1D]/88 via-[#070E1D]/30 to-transparent" />
+                <figcaption className="absolute inset-x-0 bottom-0 px-5 py-4 text-left">
+                  <p className="font-serif text-lg font-medium text-white">
+                    Alex Smith
+                  </p>
+                  <p className="text-[11px] tracking-wide text-[#ECD9B0]/90">
+                    Head of Department · Computer Engineering
+                  </p>
+                </figcaption>
+              </figure>
+            </div>
+          </motion.div>
         </div>
       </div>
 
